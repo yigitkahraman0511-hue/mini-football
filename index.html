@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Mini Futbol</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;background:#0d7e3f;display:flex;justify-content:center;align-items:center;height:100vh;}
+canvas{background:#0a5f2e;border-radius:8px;width:95vw;height:55vh;}
+</style>
+</head>
+<body>
+<canvas id="c" width="800" height="400"></canvas>
+<script>
+const c=document.getElementById('c'),ctx=c.getContext('2d');
+let px=100,py=200,bx=120,by=200,score=0;
+
+function loop(){
+  ctx.clearRect(0,0,c.width,c.height);
+
+  // kale
+  ctx.fillStyle='white';
+  ctx.fillRect(780,150,20,100);
+
+  // oyuncu
+  ctx.fillStyle='blue';
+  ctx.beginPath();
+  ctx.arc(px,py,20,0,Math.PI*2);
+  ctx.fill();
+
+  // top
+  ctx.fillStyle='white';
+  ctx.beginPath();
+  ctx.arc(bx,by,10,0,Math.PI*2);
+  ctx.fill();
+
+  // skor
+  ctx.fillStyle='yellow';
+  ctx.font='18px sans-serif';
+  ctx.fillText('Gol:'+score,10,20);
+
+  // top yapışması
+  if(Math.hypot(px-bx,py-by)<30){ bx=px+25; by=py; }
+
+  // gol kontrolü
+  if(bx>780 && by>150 && by<250){
+    score++;
+    px=100; py=200;
+    bx=px+25; by=py;
+  }
+
+  requestAnimationFrame(loop);
+}
+
+// dokunmatik mobil kontroller
+document.addEventListener('touchstart',e=>{
+  let t=e.touches[0];
+  let X=t.clientX/window.innerWidth;
+  let Y=t.clientY/window.innerHeight;
+  if(X<0.33) px-=10;
+  if(X>0.66) px+=10;
+  if(Y<0.5) py-=10; else py+=10;
+});
+
+loop();
+</script>
+</body>
+</html>
